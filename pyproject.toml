@@ -1,3 +1,8 @@
 [tool.pytest.ini_options]
 pythonpath = ["Server"]
 testpaths = ["Server/tests"]
+
+[tool.pyright]
+venvPath = "Server"
+venv = ".venv"
+extraPaths = ["Server"]
