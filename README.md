@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/alcovia-logo.jpeg" alt="Alcovia" width="220" />
+</p>
+
 # Alcovia Assistant Tool Layer
 
 Deterministic, privacy-enforcing FastAPI service exposing the 8 assistant tools (`POST /tools/<tool_name>`), tool discovery (`GET /tools`), and clean test reset (`POST /reset`).
@@ -16,6 +20,8 @@ uvicorn app.main:app --app-dir Server --host 0.0.0.0 --port 8000
 - **Action log:** Successful action calls append JSON lines to `Server/actions_log.jsonl` using the anchored `meta.json` clock (`2026-12-21T10:00:00+05:30`).
 
 ## Architecture Overview
+
+[![Architecture diagram of annyotamo/alcovia-assignment](https://gitdiagram.com/annyotamo/alcovia-assignment/diagram.png)](https://gitdiagram.com/annyotamo/alcovia-assignment?utm_source=readme&utm_medium=picture)
 
 ```text
 Server/app/
