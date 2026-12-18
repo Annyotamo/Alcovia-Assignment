@@ -17,8 +17,16 @@ uvicorn app.main:app --app-dir Server --host 0.0.0.0 --port 8000
 
 ## Architecture Overview
 
-- `Server/app/core/`: `config.py` (env + path resolution), `clock.py` (`meta.json` anchored clock + `Asia/Kolkata` conversions), `database.py` (`UTCDateTime` TypeDecorator rejecting naive datetimes), `seeder.py` (normalization + `/reset`), `authz.py` (single ReBAC gatekeeper).
-- `Server/app/models/`, `repositories/`, `services/`, `schemas/`, `routes/`, `exceptions/`: Clean layered separation with strict allowlist output serializers (`schemas/tool_outputs.py`) and unified `{"ok": false, "error": {...}}` exception handlers.
+```text
+Server/app/
+├── core/        # config, anchored meta.json clock, UTCDateTime DB, JSON seeder, central ReBAC authz
+├── models/      # SQLAlchemy 2.0 ORM entities
+├── schemas/     # strict Pydantic args, allowlist output serializers, GET /tools registry
+├── repositories/# DB queries and actions_log.jsonl persistence
+├── services/    # business rules (read tools, rescheduling policies, central dispatcher)
+├── routes/      # thin FastAPI endpoints (/tools, /reset, /health, /)
+└── exceptions/  # domain errors mapped to {"ok": false, "error": {...}}
+```
 
 ## What We Found in the Data
 
